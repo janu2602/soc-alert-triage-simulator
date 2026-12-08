@@ -1,0 +1,50 @@
+{
+  "ALR-0001": {
+    "verdict": "TP",
+    "severity": "high",
+    "technique": "T1078",
+    "escalate": true,
+    "notes": "format example only, not a correct answer",
+    "triage_seconds": 120
+  },
+  "ALR-0002": {
+    "verdict": "BTP",
+    "severity": "low",
+    "technique": "T1078",
+    "escalate": false,
+    "notes": "format example only, not a correct answer",
+    "triage_seconds": 150
+  },
+  "ALR-0003": {
+    "verdict": "FP",
+    "severity": "medium",
+    "technique": "T1078",
+    "escalate": true,
+    "notes": "format example only, not a correct answer",
+    "triage_seconds": 180
+  },
+  "ALR-0004": {
+    "verdict": "TP",
+    "severity": "high",
+    "technique": "T1078",
+    "escalate": false,
+    "notes": "format example only, not a correct answer",
+    "triage_seconds": 210
+  },
+  "ALR-0005": {
+    "verdict": "BTP",
+    "severity": "low",
+    "technique": "T1078",
+    "escalate": true,
+    "notes": "format example only, not a correct answer",
+    "triage_seconds": 240
+  },
+  "ALR-0006": {
+    "verdict": "FP",
+    "severity": "medium",
+    "technique": "T1078",
+    "escalate": false,
+    "notes": "format example only, not a correct answer",
+    "triage_seconds": 270
+  }
+}

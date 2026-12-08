@@ -1,0 +1,18 @@
+(Input typed by the verifier at each prompt: TP / critical / T1685 / y / a one-line note. Prompts and typed answers share a line here because the input was piped.)
+1 alerts in queue. Ctrl+C saves progress and exits.
+
+==============================================================================
+[1/1] ALR-0038  Endpoint protection tampering
+tool severity: critical   created: 2026-03-10T08:16:00
+host: BW-LT-033   user: jnguyen
+summary: Real-time protection disabled via PowerShell.
+-- log snippets --
+  08:14 BW-LT-033 Defender EventID 5001 real-time protection disabled
+  08:14 Sysmon EID 1 parent=powershell.exe (same process tree as 08:12 encoded command)
+-- context --
+  Same host as the encoded PowerShell and DNS beaconing alerts.
+==============================================================================
+verdicts: TP = true positive (malicious or policy-violating); BTP = benign true positive (rule correct, activity authorised); FP = false positive (rule logic wrong for this event)
+verdict [TP/BTP/FP]: your severity [critical/high/medium/low/informational]: ATT&CK technique the rule is looking for (e.g. T1110.003): escalate to Tier 2 / IR? [y/n]: notes (evidence that drove the decision): 
+recorded 1/1 decisions -> results/shift_demo2_20260919_175712.json
+next: python score_shift.py results/shift_demo2_20260919_175712.json

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Your raw shift files (copy the score reports you want to show into docs/)
+results/
+
+# SPOILERS: the answer key and the script that builds it stay on your PC only.
+# score_shift.py still works locally because the folder is still on your disk.
+answer_key/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Personal prep material: keep out of the public repo
+docs_src/02_Interview_Prep_Guide.*
+docs_src/03_Resume_and_LinkedIn.*
+docs_src/04_My_Results_Log.*
+
+# Score reports (contain key answers) and Office temp files
+*.score.md
+~$*

@@ -1,0 +1,595 @@
+[
+  {
+    "alert_id": "ALR-0001",
+    "created": "2026-03-10T07:43:00",
+    "rule": "Impossible travel sign-in",
+    "tool_severity": "high",
+    "host": "idp-cloud",
+    "user": "mchen",
+    "summary": "Sign-ins from San Jose and Bucharest 38 minutes apart.",
+    "log_snippets": [
+      "07:01 IdP login success user=mchen ip=10.20.4.31 geo=San Jose,US device=BW-LT-044 (managed)",
+      "07:39 IdP login success user=mchen ip=203.0.113.77 geo=Bucharest,RO device=unknown browser=Firefox/Linux",
+      "07:41 Mailbox: new inbox rule 'z' created by mchen: move messages containing 'invoice' to RSS Feeds"
+    ],
+    "context": "mchen is an accounts payable specialist. No travel on HR calendar. No corporate VPN exit in RO."
+  },
+  {
+    "alert_id": "ALR-0002",
+    "created": "2026-03-10T07:25:00",
+    "rule": "Impossible travel sign-in",
+    "tool_severity": "high",
+    "host": "idp-cloud",
+    "user": "rpatel",
+    "summary": "Sign-ins from San Jose and Frankfurt 20 minutes apart.",
+    "log_snippets": [
+      "07:03 IdP login success user=rpatel ip=10.20.6.12 geo=San Jose,US device=BW-LT-101 (managed)",
+      "07:23 IdP login success user=rpatel ip=198.51.100.14 geo=Frankfurt,DE device=BW-LT-101 (managed)",
+      "Asset note: 198.51.100.14 is listed in the network inventory as the corporate VPN EU exit node"
+    ],
+    "context": "rpatel is a sales engineer supporting EU customers and uses the EU VPN profile."
+  },
+  {
+    "alert_id": "ALR-0003",
+    "created": "2026-03-10T07:04:00",
+    "rule": "Multiple failed logins followed by success",
+    "tool_severity": "high",
+    "host": "vpn-gw01",
+    "user": "dlopez",
+    "summary": "41 failed VPN logins then a success from the same external IP.",
+    "log_snippets": [
+      "06:48-06:58 vpn-gw01 auth fail user=dlopez src=203.0.113.150 count=41",
+      "06:59 vpn-gw01 auth success user=dlopez src=203.0.113.150 mfa=not_enrolled",
+      "07:02 10.20.9.77 (VPN pool, dlopez) -> 10.20.1.10:445, 10.20.1.11:445, 10.20.1.12:445 connections"
+    ],
+    "context": "dlopez is a contractor. Account is on the MFA exception list pending enrolment."
+  },
+  {
+    "alert_id": "ALR-0004",
+    "created": "2026-03-10T08:06:00",
+    "rule": "Multiple failed logins followed by success",
+    "tool_severity": "medium",
+    "host": "BW-LT-058",
+    "user": "akim",
+    "summary": "7 failed Windows logons then success on the user's own laptop.",
+    "log_snippets": [
+      "08:01-08:03 BW-LT-058 EventID 4625 user=akim logon_type=2 (interactive) count=7",
+      "08:04 BW-LT-058 EventID 4624 user=akim logon_type=2",
+      "Helpdesk ticket HD-2291 opened 07:55: 'akim back from leave, forgot new password, reset done'"
+    ],
+    "context": "Interactive (keyboard) logons on the user's assigned laptop. Matching helpdesk ticket."
+  },
+  {
+    "alert_id": "ALR-0005",
+    "created": "2026-03-10T08:14:00",
+    "rule": "PowerShell with encoded command",
+    "tool_severity": "high",
+    "host": "BW-LT-033",
+    "user": "jnguyen",
+    "summary": "powershell.exe launched by winword.exe with an encoded command and hidden window.",
+    "log_snippets": [
+      "08:12 BW-LT-033 Sysmon EID 1 parent=WINWORD.EXE image=powershell.exe flags=hidden-window,no-profile,encoded-command",
+      "Decoded command (analyst note): downloads a script from http://cdn-update.test/a and runs it in memory",
+      "08:12 BW-LT-033 Sysmon EID 3 powershell.exe -> 203.0.113.45:80",
+      "08:10 Mail gateway: jnguyen received 'Updated_PO_3381.docm' from external sender"
+    ],
+    "context": "jnguyen works in procurement. Standard user, not a developer."
+  },
+  {
+    "alert_id": "ALR-0006",
+    "created": "2026-03-10T08:17:00",
+    "rule": "PowerShell with encoded command",
+    "tool_severity": "high",
+    "host": "BW-SRV-MGMT01",
+    "user": "svc_sccm",
+    "summary": "powershell.exe with encoded command run by the endpoint management service account.",
+    "log_snippets": [
+      "08:15 BW-SRV-MGMT01 Sysmon EID 1 parent=CcmExec.exe image=powershell.exe flags=encoded-command user=svc_sccm",
+      "Decoded command (analyst note): inventory script that reads installed software list and writes to C:\\Windows\\CCM\\Logs",
+      "Same parent/command hash seen daily at 08:15 on this server for the last 60 days",
+      "No network connections from the process"
+    ],
+    "context": "BW-SRV-MGMT01 is the endpoint management server. CcmExec.exe is its agent."
+  },
+  {
+    "alert_id": "ALR-0007",
+    "created": "2026-03-10T08:22:00",
+    "rule": "Antivirus detection",
+    "tool_severity": "medium",
+    "host": "BW-LT-071",
+    "user": "sgarcia",
+    "summary": "AV quarantined a file in the Downloads folder.",
+    "log_snippets": [
+      "08:20 BW-LT-071 AV detect name=PUA:Win32/BundleInstaller path=C:\\Users\\sgarcia\\Downloads\\pdf-converter-setup.exe action=quarantined",
+      "08:19 Proxy: sgarcia GET http://free-pdf-tools.test/pdf-converter-setup.exe",
+      "No process execution recorded for that file hash"
+    ],
+    "context": "sgarcia works in marketing."
+  },
+  {
+    "alert_id": "ALR-0008",
+    "created": "2026-03-10T08:27:00",
+    "rule": "Antivirus detection",
+    "tool_severity": "high",
+    "host": "BW-LT-019",
+    "user": "tbrooks",
+    "summary": "AV detected a credential stealer; action failed. Same file detected 3 times.",
+    "log_snippets": [
+      "08:22 BW-LT-019 AV detect name=Trojan:Win32/CredStealer path=C:\\Users\\tbrooks\\AppData\\Roaming\\upd\\svch0st.exe action=remediation_failed",
+      "08:24, 08:27 same detection repeats, action=remediation_failed",
+      "08:25 BW-LT-019 Sysmon EID 3 svch0st.exe -> 198.51.100.200:443",
+      "08:21 Sysmon EID 13 registry Run key value 'Updater' set to the same path"
+    ],
+    "context": "tbrooks is a finance manager with access to banking portals."
+  },
+  {
+    "alert_id": "ALR-0009",
+    "created": "2026-03-10T08:42:00",
+    "rule": "DNS query to rare domain",
+    "tool_severity": "medium",
+    "host": "BW-LT-033",
+    "user": "jnguyen",
+    "summary": "Host queried a domain never seen before in the environment, every 60 seconds.",
+    "log_snippets": [
+      "08:13-08:40 BW-LT-033 DNS A query qx7f2kd9z1.cdn-update.test count=28 interval~60s",
+      "Domain first seen in environment: today. No other host has queried it.",
+      "Resolves to 203.0.113.45"
+    ],
+    "context": "Same host as the encoded PowerShell alert at 08:12."
+  },
+  {
+    "alert_id": "ALR-0010",
+    "created": "2026-03-10T08:32:00",
+    "rule": "DNS query to rare domain",
+    "tool_severity": "low",
+    "host": "BW-LT-090",
+    "user": "lwong",
+    "summary": "Host queried a domain not seen before in the environment.",
+    "log_snippets": [
+      "08:30 BW-LT-090 DNS A query docs.newvendor-portal.example.com count=3",
+      "08:30 Proxy: lwong GET https://docs.newvendor-portal.example.com/onboarding category=Business",
+      "Procurement note: NewVendor contract signed last week"
+    ],
+    "context": "lwong is in procurement."
+  },
+  {
+    "alert_id": "ALR-0011",
+    "created": "2026-03-10T08:37:00",
+    "rule": "Remote service execution tool (PsExec)",
+    "tool_severity": "high",
+    "host": "BW-SRV-FILE01",
+    "user": "adm_kowalski",
+    "summary": "PSEXESVC service installed on file server from an IT admin workstation.",
+    "log_snippets": [
+      "08:35 BW-SRV-FILE01 EventID 7045 service=PSEXESVC",
+      "08:35 source=BW-IT-WS02 (IT admin workstation) user=adm_kowalski",
+      "Change ticket CHG-0412 'Restart stuck print spooler on FILE01' approved, window 08:30-09:00, assignee kowalski"
+    ],
+    "context": "adm_kowalski is the admin account of a systems administrator."
+  },
+  {
+    "alert_id": "ALR-0012",
+    "created": "2026-03-10T09:42:00",
+    "rule": "Remote service execution tool (PsExec)",
+    "tool_severity": "high",
+    "host": "BW-SRV-DB02",
+    "user": "adm_kowalski",
+    "summary": "PSEXESVC service installed on a database server from a sales laptop.",
+    "log_snippets": [
+      "09:40 BW-SRV-DB02 EventID 7045 service=PSEXESVC",
+      "09:40 source=BW-LT-112 (sales laptop, owner: ejones) user=adm_kowalski",
+      "09:38 BW-LT-112 EventID 4648 explicit credentials used for adm_kowalski",
+      "No change ticket. kowalski's calendar: out of office today"
+    ],
+    "context": "Admin account used from a non-IT laptop while the admin is on leave."
+  },
+  {
+    "alert_id": "ALR-0013",
+    "created": "2026-03-10T09:47:00",
+    "rule": "Port scan detected (internal)",
+    "tool_severity": "medium",
+    "host": "10.20.1.50",
+    "user": "-",
+    "summary": "Host scanned 1,800 internal IPs on many ports.",
+    "log_snippets": [
+      "09:00-09:45 10.20.1.50 -> 10.20.0.0/16 ports 1-1024 SYN",
+      "Asset inventory: 10.20.1.50 = BW-SCAN01, vulnerability scanner appliance",
+      "Scanner schedule: weekly authenticated scan Tuesdays 09:00"
+    ],
+    "context": "Today is Tuesday."
+  },
+  {
+    "alert_id": "ALR-0014",
+    "created": "2026-03-10T10:11:00",
+    "rule": "Port scan detected (internal)",
+    "tool_severity": "medium",
+    "host": "10.20.7.88",
+    "user": "bsmith",
+    "summary": "Workstation scanned 240 internal IPs on ports 445, 3389, 22.",
+    "log_snippets": [
+      "10:05-10:09 10.20.7.88 -> 10.20.1.0/24 ports 445,3389,22 SYN",
+      "Asset inventory: 10.20.7.88 = BW-LT-066, owner bsmith (customer success)",
+      "10:04 BW-LT-066 Sysmon EID 1 image=C:\\Users\\bsmith\\AppData\\Local\\Temp\\ns.exe (unsigned, first seen today)"
+    ],
+    "context": "bsmith has no IT duties."
+  },
+  {
+    "alert_id": "ALR-0015",
+    "created": "2026-03-10T10:32:00",
+    "rule": "Web attack signatures on public site",
+    "tool_severity": "medium",
+    "host": "waf-edge",
+    "user": "-",
+    "summary": "WAF blocked 3,200 requests with scanner signatures against www.",
+    "log_snippets": [
+      "10:10-10:30 waf src=198.51.100.91 dst=www.brightwave.example.com action=block sig=generic-scanner count=3200",
+      "All responses 403. No 200 responses to this source.",
+      "User-agent identifies a common open-source web scanner"
+    ],
+    "context": "Internet background noise. Site is behind the WAF."
+  },
+  {
+    "alert_id": "ALR-0016",
+    "created": "2026-03-10T10:54:00",
+    "rule": "Web attack signatures on public site",
+    "tool_severity": "high",
+    "host": "waf-edge",
+    "user": "-",
+    "summary": "SQL injection patterns against /api/v1/reports, some requests returned 200 with large responses.",
+    "log_snippets": [
+      "10:40-10:52 waf src=203.0.113.9 dst=app.brightwave.example.com uri=/api/v1/reports sig=sqli action=alert-only count=87",
+      "Responses: 61x 500, 26x 200. 200 responses average 1.9 MB versus normal 14 KB",
+      "WAF policy for /api is in detection-only mode"
+    ],
+    "context": "app. is the production customer application."
+  },
+  {
+    "alert_id": "ALR-0017",
+    "created": "2026-03-10T10:57:00",
+    "rule": "New inbox forwarding rule to external address",
+    "tool_severity": "high",
+    "host": "m365",
+    "user": "cfo_office",
+    "summary": "Mailbox rule forwards all mail to an external address.",
+    "log_snippets": [
+      "10:55 Mailbox rule created user=hmartin (CFO) forward_to=h.martin.backup@freemail.test",
+      "10:53 IdP login success user=hmartin ip=203.0.113.201 geo=Lagos,NG device=unknown",
+      "10:20 hmartin clicked link in email 'Shared document: Q1 board deck' -> login-brightwave.test"
+    ],
+    "context": "hmartin is the CFO."
+  },
+  {
+    "alert_id": "ALR-0018",
+    "created": "2026-03-10T11:02:00",
+    "rule": "New inbox forwarding rule to external address",
+    "tool_severity": "medium",
+    "host": "m365",
+    "user": "ojohnson",
+    "summary": "Mailbox rule forwards mail from one sender to an external address.",
+    "log_snippets": [
+      "11:00 Mailbox rule created user=ojohnson condition=from:alerts@statuspage.example.com forward_to=oncall@pager-service.example.com",
+      "Login from managed device BW-LT-140 on corporate network",
+      "pager-service.example.com is the company's contracted on-call paging vendor (vendor register)"
+    ],
+    "context": "ojohnson is an SRE on the on-call rota."
+  },
+  {
+    "alert_id": "ALR-0019",
+    "created": "2026-03-10T11:18:00",
+    "rule": "MFA push denied multiple times",
+    "tool_severity": "medium",
+    "host": "idp-cloud",
+    "user": "vsharma",
+    "summary": "14 MFA push requests in 10 minutes, 13 denied, last one approved.",
+    "log_snippets": [
+      "11:05-11:15 IdP MFA push user=vsharma result=denied count=13 src=203.0.113.88",
+      "11:15 IdP MFA push user=vsharma result=approved src=203.0.113.88",
+      "11:16 IdP new MFA device registered for vsharma"
+    ],
+    "context": "vsharma is a DevOps engineer with cloud console access."
+  },
+  {
+    "alert_id": "ALR-0020",
+    "created": "2026-03-10T11:24:00",
+    "rule": "MFA push denied multiple times",
+    "tool_severity": "low",
+    "host": "idp-cloud",
+    "user": "pnovak",
+    "summary": "3 MFA pushes denied in 2 minutes.",
+    "log_snippets": [
+      "11:20 IdP MFA push user=pnovak result=denied count=3 src=10.20.5.40 (office Wi-Fi) device=BW-LT-077",
+      "11:22 IdP MFA push result=approved, same source",
+      "User message in #it-help 11:21: 'my phone keeps timing out on the MFA prompt'"
+    ],
+    "context": "Managed device on office network."
+  },
+  {
+    "alert_id": "ALR-0021",
+    "created": "2026-03-10T08:23:00",
+    "rule": "Scheduled task created",
+    "tool_severity": "medium",
+    "host": "BW-LT-019",
+    "user": "tbrooks",
+    "summary": "Scheduled task 'GoogleUpdaterTaskUser' created pointing to a user-writable path.",
+    "log_snippets": [
+      "08:21 BW-LT-019 EventID 4698 task=GoogleUpdaterTaskUser action=C:\\Users\\tbrooks\\AppData\\Roaming\\upd\\svch0st.exe trigger=logon",
+      "Binary is unsigned. Legitimate browser updaters run from Program Files and are signed."
+    ],
+    "context": "Same host as the failed AV remediation alert."
+  },
+  {
+    "alert_id": "ALR-0022",
+    "created": "2026-03-10T11:32:00",
+    "rule": "Scheduled task created",
+    "tool_severity": "medium",
+    "host": "BW-SRV-APP03",
+    "user": "svc_backup",
+    "summary": "Scheduled task 'NightlyBackupVerify' created by the backup service account.",
+    "log_snippets": [
+      "11:30 BW-SRV-APP03 EventID 4698 task=NightlyBackupVerify action='C:\\Program Files\\BackupAgent\\verify.exe' user=svc_backup",
+      "Binary signed by the backup vendor. Change ticket CHG-0415 'Deploy backup agent 7.2 to APP servers' in progress"
+    ],
+    "context": "Backup agent rollout this week."
+  },
+  {
+    "alert_id": "ALR-0023",
+    "created": "2026-03-10T11:44:00",
+    "rule": "New local administrator account",
+    "tool_severity": "high",
+    "host": "BW-SRV-WEB01",
+    "user": "SYSTEM",
+    "summary": "Local account 'support_adm' created and added to Administrators.",
+    "log_snippets": [
+      "11:42 BW-SRV-WEB01 EventID 4720 new account=support_adm creator=IIS APPPOOL\\DefaultAppPool",
+      "11:42 BW-SRV-WEB01 EventID 4732 support_adm added to Administrators",
+      "11:40 w3wp.exe spawned cmd.exe (Sysmon EID 1)"
+    ],
+    "context": "BW-SRV-WEB01 is an internet-facing web server."
+  },
+  {
+    "alert_id": "ALR-0024",
+    "created": "2026-03-10T11:52:00",
+    "rule": "New local administrator account",
+    "tool_severity": "medium",
+    "host": "BW-LT-150",
+    "user": "adm_reyes",
+    "summary": "Local account 'kiosk_demo' created and added to Administrators.",
+    "log_snippets": [
+      "11:50 BW-LT-150 EventID 4720 new account=kiosk_demo creator=adm_reyes",
+      "11:50 EventID 4732 kiosk_demo added to Administrators",
+      "Ticket HD-2304: 'Prepare demo laptop for trade show, local account needed (no domain connectivity at venue)'"
+    ],
+    "context": "adm_reyes is a helpdesk technician."
+  },
+  {
+    "alert_id": "ALR-0025",
+    "created": "2026-03-10T09:40:00",
+    "rule": "LSASS memory access",
+    "tool_severity": "critical",
+    "host": "BW-LT-112",
+    "user": "ejones",
+    "summary": "Unsigned process opened a handle to lsass.exe with memory read access.",
+    "log_snippets": [
+      "09:31 BW-LT-112 Sysmon EID 10 source=C:\\Users\\Public\\d.exe target=lsass.exe access=memory-read",
+      "09:30 d.exe first seen, unsigned, written by browser download",
+      "09:38 explicit credential logon for adm_kowalski from this host (see PsExec alert)"
+    ],
+    "context": "adm_kowalski logged on to this laptop two days ago to install software."
+  },
+  {
+    "alert_id": "ALR-0026",
+    "created": "2026-03-10T12:02:00",
+    "rule": "LSASS memory access",
+    "tool_severity": "high",
+    "host": "BW-LT-044",
+    "user": "mchen",
+    "summary": "Process opened a handle to lsass.exe.",
+    "log_snippets": [
+      "12:00 BW-LT-044 Sysmon EID 10 source='C:\\Program Files\\EDRVendor\\sensor.exe' target=lsass.exe access=query-limited",
+      "Binary signed by the EDR vendor. Same event on 118 other hosts today."
+    ],
+    "context": "EDR agent updated fleet-wide last night."
+  },
+  {
+    "alert_id": "ALR-0027",
+    "created": "2026-03-10T09:54:00",
+    "rule": "Windows Security event log cleared",
+    "tool_severity": "high",
+    "host": "BW-SRV-DB02",
+    "user": "adm_kowalski",
+    "summary": "Security log cleared on database server.",
+    "log_snippets": [
+      "09:52 BW-SRV-DB02 EventID 1102 audit log cleared by adm_kowalski",
+      "Session originated from BW-LT-112 via PSEXESVC"
+    ],
+    "context": "Follows the unauthorised PsExec alert on the same server."
+  },
+  {
+    "alert_id": "ALR-0028",
+    "created": "2026-03-10T12:42:00",
+    "rule": "Large upload to cloud storage",
+    "tool_severity": "medium",
+    "host": "BW-LT-131",
+    "user": "fdavis",
+    "summary": "4.2 GB uploaded to a personal cloud storage site in 30 minutes.",
+    "log_snippets": [
+      "12:10-12:40 Proxy user=fdavis dst=personal-drive.example.com bytes_out=4.2GB category=Personal Storage",
+      "HR feed: fdavis submitted resignation 3 days ago, last day next Friday",
+      "DLP: 212 files matched label 'Customer-Confidential'"
+    ],
+    "context": "fdavis is an account executive."
+  },
+  {
+    "alert_id": "ALR-0029",
+    "created": "2026-03-10T13:32:00",
+    "rule": "Large upload to cloud storage",
+    "tool_severity": "medium",
+    "host": "BW-LT-160",
+    "user": "gmoore",
+    "summary": "6 GB uploaded to cloud storage.",
+    "log_snippets": [
+      "12:45-13:30 Proxy user=gmoore dst=brightwave-corp.sharefile.example.com bytes_out=6GB category=Corporate Sanctioned Storage",
+      "Destination is the company's sanctioned tenant. gmoore is a video producer."
+    ],
+    "context": "Marketing video launch this week."
+  },
+  {
+    "alert_id": "ALR-0030",
+    "created": "2026-03-10T13:07:00",
+    "rule": "RDP connection from internet",
+    "tool_severity": "critical",
+    "host": "BW-SRV-JUMP01",
+    "user": "administrator",
+    "summary": "Successful RDP logon from an external IP.",
+    "log_snippets": [
+      "13:05 fw allow src=203.0.113.230 dst=BW-SRV-JUMP01:3389",
+      "13:05 BW-SRV-JUMP01 EventID 4624 logon_type=10 user=administrator src=203.0.113.230",
+      "Firewall change log: rule 'temp-vendor-rdp' added 12:50 by adm_reyes, any -> JUMP01:3389, no ticket"
+    ],
+    "context": "Policy: no RDP exposed to the internet; vendors use VPN."
+  },
+  {
+    "alert_id": "ALR-0031",
+    "created": "2026-03-10T13:22:00",
+    "rule": "Office application spawned command shell",
+    "tool_severity": "high",
+    "host": "BW-LT-122",
+    "user": "kwhite",
+    "summary": "excel.exe spawned cmd.exe.",
+    "log_snippets": [
+      "13:20 BW-LT-122 Sysmon EID 1 parent=EXCEL.EXE image=cmd.exe commandline runs 'FinanceRefresh.bat' from \\\\BW-SRV-FILE01\\Finance\\Tools",
+      "Batch file last modified 14 months ago, hash seen on 9 finance hosts monthly",
+      "No network connections outside the file server"
+    ],
+    "context": "Finance month-end close is this week."
+  },
+  {
+    "alert_id": "ALR-0032",
+    "created": "2026-03-10T13:32:00",
+    "rule": "Registry Run key modified",
+    "tool_severity": "medium",
+    "host": "BW-LT-081",
+    "user": "npark",
+    "summary": "New value added under HKCU Run.",
+    "log_snippets": [
+      "13:30 BW-LT-081 Sysmon EID 13 key=HKCU\\...\\Run value='Teams' data='C:\\Users\\npark\\AppData\\Local\\Microsoft\\Teams\\Update.exe --processStart Teams.exe'",
+      "Binary signed by Microsoft"
+    ],
+    "context": "Collaboration client installs per-user and adds itself to startup."
+  },
+  {
+    "alert_id": "ALR-0033",
+    "created": "2026-03-10T13:44:00",
+    "rule": "USB mass storage device connected",
+    "tool_severity": "low",
+    "host": "BW-SRV-BUILD01",
+    "user": "adm_tanaka",
+    "summary": "Removable storage connected to a build server, executable run from it.",
+    "log_snippets": [
+      "13:40 BW-SRV-BUILD01 device connect class=USB mass storage",
+      "13:42 Sysmon EID 1 image=E:\\tools\\fix.exe unsigned user=adm_tanaka",
+      "Policy: removable media blocked on servers. No ticket."
+    ],
+    "context": "BUILD01 signs the company's release binaries."
+  },
+  {
+    "alert_id": "ALR-0034",
+    "created": "2026-03-10T10:04:00",
+    "rule": "certutil used to download file",
+    "tool_severity": "high",
+    "host": "BW-LT-066",
+    "user": "bsmith",
+    "summary": "certutil.exe used with a URL argument.",
+    "log_snippets": [
+      "10:02 BW-LT-066 Sysmon EID 1 image=certutil.exe args include url-cache option and http://203.0.113.61/ns.dat, output to Temp\\ns.exe",
+      "10:02 Sysmon EID 3 certutil.exe -> 203.0.113.61:80"
+    ],
+    "context": "Same host as the internal port scan alert at 10:05."
+  },
+  {
+    "alert_id": "ALR-0035",
+    "created": "2026-03-10T10:19:00",
+    "rule": "Kerberos service ticket requests spike",
+    "tool_severity": "high",
+    "host": "BW-DC01",
+    "user": "bsmith",
+    "summary": "One user requested service tickets for 46 service accounts in 2 minutes, RC4 encryption.",
+    "log_snippets": [
+      "10:15-10:17 BW-DC01 EventID 4769 user=bsmith distinct_services=46 ticket_encryption=0x17 (RC4) src=10.20.7.88"
+    ],
+    "context": "Normal baseline for this user is 3-5 services per day."
+  },
+  {
+    "alert_id": "ALR-0036",
+    "created": "2026-03-10T14:17:00",
+    "rule": "Account lockout storm",
+    "tool_severity": "medium",
+    "host": "BW-DC01",
+    "user": "multiple",
+    "summary": "23 accounts locked out in 15 minutes.",
+    "log_snippets": [
+      "14:00-14:15 BW-DC01 EventID 4740 distinct_users=23 caller_computer=BW-SRV-MAIL01",
+      "EventID 4625 failures from 198.51.100.66 against OWA, 1-2 attempts per user across 310 users"
+    ],
+    "context": "No successful logons from that source so far."
+  },
+  {
+    "alert_id": "ALR-0037",
+    "created": "2026-03-10T15:02:00",
+    "rule": "Account lockout storm",
+    "tool_severity": "medium",
+    "host": "BW-DC01",
+    "user": "svc_reports",
+    "summary": "One service account locked out 40 times.",
+    "log_snippets": [
+      "14:20-15:00 BW-DC01 EventID 4740 user=svc_reports caller_computer=BW-SRV-APP03 count=40",
+      "Ticket HD-2298 yesterday: 'svc_reports password rotated per quarterly schedule'",
+      "BW-SRV-APP03 scheduled report job still uses old credential (job owner confirmed in ticket)"
+    ],
+    "context": "Single internal source, single account."
+  },
+  {
+    "alert_id": "ALR-0038",
+    "created": "2026-03-10T08:16:00",
+    "rule": "Endpoint protection tampering",
+    "tool_severity": "critical",
+    "host": "BW-LT-033",
+    "user": "jnguyen",
+    "summary": "Real-time protection disabled via PowerShell.",
+    "log_snippets": [
+      "08:14 BW-LT-033 Defender EventID 5001 real-time protection disabled",
+      "08:14 Sysmon EID 1 parent=powershell.exe (same process tree as 08:12 encoded command)"
+    ],
+    "context": "Same host as the encoded PowerShell and DNS beaconing alerts."
+  },
+  {
+    "alert_id": "ALR-0039",
+    "created": "2026-03-10T14:32:00",
+    "rule": "OAuth application consent granted",
+    "tool_severity": "medium",
+    "host": "idp-cloud",
+    "user": "ywilson",
+    "summary": "User consented to a third-party app requesting Mail.Read and offline_access.",
+    "log_snippets": [
+      "14:30 IdP consent user=ywilson app='Doc Viewer Pro' publisher=unverified permissions=Mail.Read,Mail.Send,offline_access",
+      "14:28 ywilson clicked link in external email 'You have a new secure document'",
+      "App registered 2 days ago, 1 user in tenant"
+    ],
+    "context": "ywilson is an HR business partner."
+  },
+  {
+    "alert_id": "ALR-0040",
+    "created": "2026-03-10T14:42:00",
+    "rule": "User clicked URL later classified malicious",
+    "tool_severity": "medium",
+    "host": "mail-gw",
+    "user": "zali",
+    "summary": "URL in delivered email was reclassified as phishing; one click recorded.",
+    "log_snippets": [
+      "14:40 mail-gw retro-verdict url=http://sso-brightwave.test/login verdict=phishing",
+      "14:12 click user=zali -> proxy action=BLOCKED category=Newly Registered Domain",
+      "No IdP logins for zali from new IPs. 6 other recipients, zero clicks."
+    ],
+    "context": "Proxy blocked the page before it loaded."
+  }
+]
